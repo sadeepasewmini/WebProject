@@ -1,0 +1,60 @@
+/* Membership Package Styling */
+.membership-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 50px auto;
+    text-align: center;
+}
+
+.membership-card {
+    background: linear-gradient(135deg, #f8f8f8, #e0e0e0);
+    padding: 25px;
+    border-radius: 12px;
+    width: 320px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.membership-card:hover {
+    background-color: #93c5fd;
+    transform: scale(1.07);
+}
+
+.membership-card h3 {
+    color: #1e3a8a;
+    font-size: 24px;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.membership-card p {
+    font-size: 18px;
+    color: #444;
+    margin: 5px 0;
+}
+
+.membership-card .price {
+    font-size: 22px;
+    color: #d62828;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.buy-button {
+    background-color: #d71e11;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 15px;
+}
+
+.buy-button:hover {
+    background-color: #93c5fd;
+}

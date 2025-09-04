@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WELCOME ADMIN</title>
+    <style>
+        /* General Reset */
+        *, :before, :after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Font & Colors */
+        body {
+            font-family: 'Source Sans Pro', Helvetica, Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        .header {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 17.5em;
+            background: #35302D;
+            padding-top: 20px;
+        }
+
+        .logo {
+            text-transform: lowercase;
+            font-size: 2em;
+            font-weight: 300;
+            text-align: center;
+        }
+
+        .logo a {
+            display: block;
+            padding: 1em 0;
+            color: #DFDBD9;
+            text-decoration: none;
+            transition: 0.15s linear color;
+        }
+
+        .logo a:hover {
+            color: white;
+        }
+
+        .logo span {
+            font-weight: 700;
+            color: #DF4500;
+        }
+
+        /* Navigation Menu */
+        .main-nav ul {
+            list-style: none;
+            padding: 0;
+            border-top: 1px solid #3C3735;
+        }
+
+        .main-nav li {
+            border-bottom: 1px solid #3C3735;
+        }
+
+        .main-nav a {
+            display: block;
+            padding: 1.1em 0;
+            color: #DFDBD9;
+            font-size: 1.125em;
+            text-align: center;
+            text-transform: lowercase;
+            text-decoration: none;
+            transition: 0.35s ease color;
+        }
+
+        .main-nav a:hover {
+            color: white;
+        }
+
+        /* Social Links */
+        .social-links {
+            border-bottom: 1px solid #3C3735;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+        }
+
+        .social-links li {
+            list-style: none;
+        }
+
+        .social-links a {
+            display: block;
+            text-align: center;
+            color: #3C3735;
+            font-size: 0.75em;
+            text-decoration: none;
+            padding: 10px;
+        }
+
+        .social-links a:hover {
+            color: #DFDBD9;
+        }
+
+        /* Hover Slide Effect */
+        .list-hover-slide li {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .list-hover-slide a {
+            display: block;
+            position: relative;
+            z-index: 1;
+            transition: 0.35s ease color;
+        }
+
+        .list-hover-slide a:before {
+            content: '';
+            display: block;
+            z-index: -1;
+            position: absolute;
+            left: -100%;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            border-right: 5px solid #DF4500;
+            background: #3C3735;
+            transition: 0.35s ease left;
+        }
+
+        .list-hover-slide a:hover:before {
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header" role="banner">
+        <h1 class="logo">
+            <a href="#">WELCOME <span>STAFF</span></a>
+        </h1>
+        <div class="nav-wrap">
+            <nav class="main-nav" role="navigation">
+                <ul class="unstyled list-hover-slide">
+              
+                    
+                   
+                    <li><a href="admin_appointments.php">Appoitmenet managment</a></li>
+                    <li><a href="report_management.php">Report managment</a></li>
+                    <li><a href="admin_contacts.php">contact managment</a></li>
+                  
+                    <li><a href="logout.php">Log out</a></li>
+                </ul>
+            </nav>
+            
+        </div>
+    </header>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">
+
+  <style>
+    html {
+      font-family: Arial;
+      font-size: 16px;
+      background: darkblue;
+    }
+
+    .sidebar {
+      position: fixed;
+      width: 25%;
+      height: 100vh;
+      background: lightblue;
+      font-size: 0.65em;
+    }
+
+    .nav {
+      position: relative;
+      margin: 0 15%;
+      text-align: right;
+      top: 50%;
+      transform: translateY(-50%);
+      font-weight: bold;
+    }
+
+    .nav ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .nav li {
+      position: relative;
+      margin: 3.2em 0;
+    }
+
+    .nav a {
+      line-height: 5em;
+      text-transform: uppercase;
+      text-decoration: none;
+      letter-spacing: 0.4em;
+      color: rgba(#FFF, 0.35);
+      display: block;
+      transition: all ease-out 300ms;
+    }
+
+    .nav .active a {
+      color: white;
+    }
+
+    .nav li:not(.active)::after {
+      opacity: 0.2;
+    }
+
+    .nav li:not(.active):hover a {
+      color: rgba(#FFF, 0.75);
+    }
+
+    .nav li::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 0.2em;
+      background: black;
+      left: 0;
+      bottom: 0;
+      background-image: linear-gradient(to right, #5e42a6, #b74e91);
+    }
+
+  </style>
+</head>
+<body>
+
+  <main class="main">
+    <aside class="sidebar">
+      <nav class="nav">
+          <ul>
+              <li class="active"><a href="admin_dash.html">Welcome Admin</a></li>
+              <li><a href="admin_trainers.php">Trainers Managment</a></li>
+              <li><a href="admin_memberships.php">memberships Managment</a></li>
+              <li><a href="admin_schedule.php">schedule Managment</a></li>
+              <li><a href="admin_appointments.php">Appoitmenet managment</a></li>
+              <li><a href="feedback_management.php">feedback managment</a></li>
+              <li><a href="admin_contacts.php">contact payment</a></li>
+              <li><a href="admin_view_payments.php">Payment Management</a></li>
+              <li><a href="login.html">Log out</a></li>
+
+          </ul>
+      </nav>
+    </aside>
+
+    <section class="twitter">
+      <div class="container">
+       
+          
+        <p>Wellcome</p>
+        <p>Admin</p>
+      </div>
+    </section> 
+  </main>
+   
+</body>
+
+</html>

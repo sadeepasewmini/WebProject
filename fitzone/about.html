@@ -1,0 +1,240 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>About - FitZone Fitness Center</title>
+    <link rel="stylesheet" href="StyleSheet2.css">
+    <style>
+        /* General Body and Font Settings */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('th.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4 {
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 32px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        h3, h4 {
+            font-size: 24px;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        /* Search Bar Styles */
+        #menuSearchBar {
+            padding: 12px 15px;
+            margin: 15px 0;
+            width: 250px;
+            border: 2px solid #34495e;
+            border-radius: 30px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #menuSearchBar:focus {
+            border-color: #1abc9c;
+            outline: none;
+        }
+
+        /* Header Styling */
+        header {
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation Bar Styles */
+        nav {
+            margin-top: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            list-style: none;
+            padding: 10px 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 30px;
+            margin: 20px 0;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: white;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            background-color: #16a085;
+        }
+
+        /* About Content Styling */
+        .about.container {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .about p {
+            color: #f2f2f2;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        footer p {
+            font-size: 14px;
+            margin: 10px 0;
+        }
+
+        .footer-nav {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 0;
+        }
+
+        .footer-nav li a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav li a:hover {
+            color: #1abc9c;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            #menuSearchBar {
+                width: 90%;
+                margin-bottom: 15px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+                border-radius: 0;
+            }
+
+            .nav-links li a {
+                padding: 10px 15px;
+                font-size: 18px;
+            }
+
+            .about.container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+
+    <script>
+        function searchMenu() {
+            let input = document.getElementById('menuSearchBar').value.toLowerCase();
+            let links = document.querySelectorAll('.nav-links li');
+
+            links.forEach(link => {
+                let text = link.textContent.toLowerCase();
+                link.style.display = text.includes(input) ? "block" : "none";
+            });
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>FitZone Fitness Center</h1>
+            
+            <nav>
+                <input type="text" id="menuSearchBar" onkeyup="searchMenu()" placeholder="Search menu...">
+                <ul class="nav-links">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="membership.php">Membership</a></li>
+                    <li><a href="schedule.php">Schedule</a></li>
+                    <li><a href="Facilities.html">Facilities</a></li>
+                    <li><a href="trainers.php">Trainers</a></li>
+                    <li><a href="view_feedback.php">Feedback</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="about container" id="about">
+            <h2>About Us</h2>
+            <p>Welcome to FitZone, where fitness meets community. Established in 2015, we've grown from a small local gym to Kurunegala's premier fitness destination. Our 10,000 sqft facility combines cutting-edge equipment with expert coaching to deliver transformative results. What sets us apart is our personalized approach - every member receives a customized fitness plan tailored to their unique goals, whether it's weight loss, strength building, or athletic performance.</p>
+            
+            <p>Our team of 15 certified trainers brings diverse expertise across disciplines including strength training, yoga, HIIT, and functional fitness. We pride ourselves on creating an inclusive environment where everyone from beginners to elite athletes can thrive. Beyond physical training, we offer nutritional guidance, recovery services, and wellness workshops to support complete lifestyle transformation.</p>
+            
+            <h3>Our Vision</h3>
+            <p>To redefine fitness in Sri Lanka by creating a movement that goes beyond gym walls. We envision a future where every individual in our community has access to the knowledge, tools, and support needed to achieve their highest potential. By 2030, we aim to establish FitZone as a nationally recognized brand synonymous with innovation in health and wellness, expanding our reach while maintaining the personalized touch that built our reputation.</p>
+            
+            <h4>Our Mission</h4>
+            <p>To empower 10,000 Sri Lankans annually to take control of their health through science-backed training methodologies, community support, and continuous education. We measure our success not just in kilos lifted or lost, but in lives transformed - in the confidence gained, the health markers improved, and the lifelong habits formed. Our commitment is to provide an unmatched fitness experience where every workout brings you closer to your best self.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 FitZone Fitness Center. All Rights Reserved.</p>
+        <nav>
+            <ul class="footer-nav">
+                <li><a href="#privacy-policy">Privacy Policy</a></li>
+                <li><a href="#terms-of-service">Terms of Service</a></li>
+            </ul>
+        </nav>
+    </footer>
+</body>
+</html>

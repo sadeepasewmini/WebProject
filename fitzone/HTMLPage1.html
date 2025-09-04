@@ -1,0 +1,185 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>FitZone Fitness Center</title>
+    <link rel="stylesheet" href="home.css">
+    
+    
+    <style>
+        
+      /* Search Bar Styles */
+      #menuSearchBar {
+            padding: 8px;
+            margin: 10px 0;
+            width: 200px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-bottom: 20px; /* Added margin to create space between search and menu */
+        }
+
+        /* Menu Bar Styles */
+        .nav-links {
+            display: flex;
+            justify-content: space-between; /* Space between menu items */
+            gap: 1rem;
+            background-color: #28a745; /* Green background color */
+            padding: 10px; /* Added padding for spacing */
+            border-radius: 30px; /* Rounded corners for both sides */
+            overflow: hidden; /* Ensures the rounded corners are preserved */
+        }
+
+        .nav-links li {
+            list-style-type: none; /* Removes default list styling */
+        }
+
+        .nav-links li a {
+            color: white; /* White text color */
+            text-decoration: none; /* Removes underline from links */
+            padding: 10px 15px; /* Adds padding around the text for clickable area */
+        }
+
+        /* Menu Links hover effect */
+        .nav-links li a:hover {
+            text-decoration: underline; /* Underline links on hover */
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 0.5rem;
+                width: 100%; /* Full-width on small screens */
+                border-radius: 0; /* Remove rounding for mobile */
+            }
+
+            #menuSearchBar {
+                width: 100%; /* Full-width on small screens */
+                margin-bottom: 10px;
+            }
+        }
+/* Menu Links hover effect */
+.nav-links li a:hover {
+    background-color: black; /* Set background to black on hover */
+    color: white; /* Ensure text remains white */
+    border-radius: 30px; /* Make the button rounded */
+    text-decoration: none; /* Remove underline */
+}
+p {
+    font-size: 18px; /* Adjust font size */
+    line-height: 1.6; /* Improve readability */
+    color: #333; /* Dark gray text for contrast */
+    font-family: 'Arial', sans-serif; /* Use a professional font */
+    background-color: #ffffff; /* White background */
+    padding: 10px; /* Add padding for spacing */
+    border-radius: 5px; /* Slightly rounded corners */
+    margin-bottom: 20px; /* Add spacing between paragraphs */
+}
+
+/* Styling for paragraphs inside the hero section */
+#hero p {
+    font-size: 20px;
+    color: #333; /* Dark gray text */
+    background-color: #ffffff; /* White background */
+    padding: 15px;
+    border-radius: 10px;
+    max-width: 80%;
+    text-align: center;
+    margin: auto;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1); /* Light shadow for better visibility */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    p {
+        font-size: 16px; /* Smaller font for mobile screens */
+    }
+
+    #hero p {
+        font-size: 18px;
+        max-width: 95%; /* Allow more width on smaller screens */
+    }
+}
+/* Logo styling */
+/* Logo styling */
+#hero-logo {
+    display: block; /* Make sure the logo is a block element */
+    margin: 20px auto; /* Center the logo and add space around it */
+    max-width: 150px; /* Adjust the maximum width of the logo */
+    height: auto; /* Maintain aspect ratio */
+}
+
+
+    </style>
+    <script>
+        function searchMenu() {
+            let input = document.getElementById('menuSearch').value.toLowerCase();
+            let links = document.querySelectorAll('.nav-links li');
+            
+            links.forEach(link => {
+                let text = link.textContent.toLowerCase();
+                if (text.includes(input)) {
+                    link.style.display = "block";
+                } else {
+                    link.style.display = "none";
+                }
+            });
+        }
+    </script>
+</head>
+
+<body>
+    <header>
+                  
+        <div class="container">
+     
+            <h1>FitZone Fitness Center</h1>
+            
+            <nav>
+                <!-- Updated ID for the search bar -->
+                <input type="text" id="menuSearchBar" onkeyup="searchMenu()" placeholder="Search menu...">
+                <ul class="nav-links">
+                    <li><a href="HTMLPage1.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="membership.php">Membership</a></li>
+                    <li><a href="schedule.php">Schedule</a></li>
+                    <li><a href="Facilities.html">Facilities</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="trainers.php">Trainers</a></li>
+                    <li><a href="view_feedback.php">Feedback</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <h2>Welcome to  FitZone Fitness Center!</h2>
+          <!-- Logo Image Below the Heading -->
+    <img src="gym3.png" alt="FitZone Logo" id="hero-logo">
+        <p>FitZone Fitness Center, located in the heart of Kurunegala, is a premier fitness facility dedicated
+             to promoting health and wellness for individuals of all fitness levels. With state-of-the-art equipment, expert trainers, 
+             and a variety of fitness programs,
+             FitZone provides a motivating environment for members to achieve their fitness goals.</p>
+    </section>
+
+    <footer>
+        <p1>&copy; 2025  FitZone Fitness Center. All Rights Reserved.</p1>
+        <nav>
+            <ul class="footer-nav">
+                <li><a href="#privacy-policy">Privacy Policy</a></li>
+                <li><a href="#terms-of-service">Terms of Service</a></li>
+            </ul>
+        </nav>
+    </footer>
+
+    
+</body>
+</html>

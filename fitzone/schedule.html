@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>FitZone Gym Schedule</title>
+    <link rel="stylesheet" href="StyleSheet2.css">
+    <style>
+        /* Match home.html styles with schedule-specific additions */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('th.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2 {
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 32px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        /* Search Bar Styles */
+        #menuSearch {
+            padding: 12px 15px;
+            margin: 15px 0;
+            width: 250px;
+            border: 2px solid #34495e;
+            border-radius: 30px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #menuSearch:focus {
+            border-color: #1abc9c;
+            outline: none;
+        }
+
+        /* Header Styling */
+        header {
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation Bar Styles */
+        nav {
+            margin-top: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            list-style: none;
+            padding: 10px 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 30px;
+            margin: 20px 0;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: white;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            background-color: #16a085;
+        }
+
+        /* Schedule Container - Custom Styling */
+        .schedule-container {
+            background-color: rgba(0, 0, 0, 0.6);
+            margin: 50px auto;
+            padding: 40px 30px;
+            max-width: 1050px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-radius: 16px;
+            color: white;
+        }
+
+        .schedule-title {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #1abc9c;
+            text-align: center;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 12px;
+        }
+
+        .schedule-table th {
+            background-color: rgba(26, 188, 156, 0.8);
+            color: white;
+            padding: 16px;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .schedule-table td {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 16px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: none;
+        }
+
+        .schedule-table tr:hover td {
+            background-color: rgba(26, 188, 156, 0.3);
+            transition: background-color 0.3s ease;
+        }
+
+        .buy-button {
+            background-color: #1abc9c;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .buy-button:hover {
+            background-color: #16a085;
+            transform: scale(1.05);
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+        footer p {
+            font-size: 14px;
+            margin: 10px 0;
+        }
+
+        .footer-nav {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-nav li a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav li a:hover {
+            color: #1abc9c;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            #menuSearch {
+                width: 90%;
+                margin-bottom: 15px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+                border-radius: 0;
+            }
+
+            .nav-links li a {
+                padding: 10px 15px;
+                font-size: 18px;
+            }
+
+            .schedule-container {
+                padding: 20px 10px;
+                margin: 20px auto;
+            }
+
+            .schedule-table {
+                font-size: 14px;
+            }
+
+            .schedule-table th, 
+            .schedule-table td {
+                padding: 10px 5px;
+            }
+        }
+    </style>
+
+    <script>
+        function searchMenu() {
+            let input = document.getElementById('menuSearch').value.toLowerCase();
+            let links = document.querySelectorAll('.nav-links li');
+
+            links.forEach(link => {
+                let text = link.textContent.toLowerCase();
+                link.style.display = text.includes(input) ? "block" : "none";
+            });
+        }
+
+        function loginMessage() {
+            alert("Please log in first to try a class!");
+        }
+    </script>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>FitZone Fitness Center</h1>
+        <input type="text" id="menuSearch" onkeyup="searchMenu()" placeholder="Search menu...">
+        <nav>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="membership.php">Membership</a></li>
+                <li><a href="schedule.php">Schedule</a></li>
+                <li><a href="Facilities.html">Facilities</a></li>
+                <li><a href="trainers.php">Trainers</a></li>
+                <li><a href="view_feedback.php">Feedback</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Gym Schedule Section -->
+<div class="schedule-container">
+    <h2 class="schedule-title">FitZone Gym Weekly Schedule</h2>
+    <table class="schedule-table">
+        <thead>
+            <tr>
+                <th>Day</th>
+                <th>Morning</th>
+                <th>Afternoon</th>
+                <th>Evening</th>
+                <th>Option</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Monday</td>
+                <td>Yoga - 7:00 AM</td>
+                <td>HIIT - 1:00 PM</td>
+                <td>Zumba - 6:00 PM</td>
+                <td><button class="buy-button" onclick="loginMessage()">Try</button></td>
+            </tr>
+            <tr>
+                <td>Tuesday</td>
+                <td>Cardio - 8:00 AM</td>
+                <td>Strength Training - 2:00 PM</td>
+                <td>Pilates - 7:00 PM</td>
+                <td><button class="buy-button" onclick="loginMessage()">Try</button></td>
+            </tr>
+            <tr>
+                <td>Wednesday</td>
+                <td>Spin Class - 7:30 AM</td>
+                <td>Bootcamp - 12:30 PM</td>
+                <td>Yoga - 5:30 PM</td>
+                <td><button class="buy-button" onclick="loginMessage()">Try</button></td>
+            </tr>
+            <tr>
+                <td>Thursday</td>
+                <td>Cardio Kickboxing - 9:00 AM</td>
+                <td>TRX - 1:30 PM</td>
+                <td>Zumba - 6:00 PM</td>
+                <td><button class="buy-button" onclick="loginMessage()">Try</button></td>
+            </tr>
+            <tr>
+                <td>Friday</td>
+                <td>HIIT - 7:00 AM</td>
+                <td>Strength Training - 2:00 PM</td>
+                <td>Dance Class - 6:30 PM</td>
+                <td><button class="buy-button" onclick="loginMessage()">Try</button></td>
+            </tr>
+            <tr>
+                <td>Saturday</td>
+                <td>Spin Class - 8:00 AM</td>
+                <td>Yoga - 12:00 PM</td>
+                <td>Relaxation Stretch - 4:00 PM</td>
+                <td><button class="buy-button" onclick="loginMessage()">Try</button></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<footer>
+    <p>&copy; 2025 FitZone Fitness Center. All Rights Reserved.</p>
+    <nav>
+        <ul class="footer-nav">
+            <li><a href="#privacy-policy">Privacy Policy</a></li>
+            <li><a href="#terms-of-service">Terms of Service</a></li>
+        </ul>
+    </nav>
+</footer>
+
+</body>
+</html>

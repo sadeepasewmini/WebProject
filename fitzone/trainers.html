@@ -1,0 +1,422 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Trainers - FitZone Fitness Center</title>
+    <link rel="stylesheet" href="StyleSheet2.css">
+    
+    <style>
+        /* Override styles to match home.html */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('th.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2 {
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 32px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        /* Search Bar Styles */
+        #menuSearch {
+            padding: 12px 15px;
+            margin: 15px 0;
+            width: 250px;
+            border: 2px solid #34495e;
+            border-radius: 30px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #menuSearch:focus {
+            border-color: #1abc9c;
+            outline: none;
+        }
+
+        /* Header Styling */
+        header {
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation Bar Styles */
+        nav {
+            margin-top: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            list-style: none;
+            padding: 10px 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 30px;
+            margin: 20px 0;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: white;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            background-color: #16a085;
+        }
+
+        
+        /* Trainer Section Styles - Modified to match home.html theme */
+        .Trainers {
+            margin: 40px 0;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .Trainers h3 {
+            font-size: 28px;
+            color: white;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .Trainers h3:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #1abc9c;
+        }
+        
+        .trainer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .trainer-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            overflow: hidden;
+            width: 300px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .trainer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        
+        .trainer-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .trainer-info {
+            padding: 20px;
+        }
+        
+        .trainer-info h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .trainer-info p {
+            color: #ddd;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1abc9c;
+            margin: 15px 0;
+        }
+        
+        .buy-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #1abc9c;
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        
+        .buy-button:hover {
+            background: #16a085;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .trainer-card {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .container h2 {
+                font-size: 30px;
+            }
+            
+            .Trainers h3 {
+                font-size: 24px;
+            }
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+        footer p {
+            font-size: 14px;
+            margin: 10px 0;
+        }
+
+        .footer-nav {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-nav li a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav li a:hover {
+            color: #1abc9c;
+        }
+
+    </style>
+    
+    <script>
+        function searchMenu() {
+            let input = document.getElementById('menuSearchBar').value.toLowerCase();
+            let links = document.querySelectorAll('.nav-links li');
+            
+            links.forEach(link => {
+                let text = link.textContent.toLowerCase();
+                if (text.includes(input)) {
+                    link.style.display = "block";
+                } else {
+                    link.style.display = "none";
+                }
+            });
+        }
+        
+        function loginMessage() {
+            alert("Please log in first to hire a trainer!");
+        }
+    </script>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>FitZone Fitness Center</h1>
+            
+            <nav>
+                <input type="text" id="menuSearchBar" onkeyup="searchMenu()" placeholder="Search menu...">
+                <ul class="nav-links">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="membership.php">Membership</a></li>
+                    <li><a href="schedule.php">Schedule</a></li>
+                    <li><a href="Facilities.html">Facilities</a></li>
+                    <li><a href="trainers.php">Trainers</a></li>
+                    <li><a href="view_feedback.php">Feedback</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>Meet Our Expert Trainers</h2>
+
+        <div class="Trainers" id="Gents">
+            <h3>Gents Trainers</h3>
+            <div class="trainer-container">
+                <div class="trainer-card">
+                    <img src="doctor1.jpg" alt="Shalana Fernando" class="trainer-img">
+                    <div class="trainer-info">
+                        <h3>Shalana Fernando</h3>
+                        <p class="price">$10/month</p>
+                        <p>Email: shalanafernando@gmail.com</p>
+                        <p>Phone: +94 71 234 5678</p>
+                        <button class="buy-button" onclick="loginMessage()">Hire</button>
+                    </div>
+                </div>
+                <div class="trainer-card">
+                    <img src="doctor.jpg" alt="Ruwan Silva" class="trainer-img">
+                    <div class="trainer-info">
+                        <h3>Ruwan Silva</h3>
+                        <p class="price">$20/month</p>
+                        <p>Email: ruwansilva@gmail.com</p>
+                        <p>Phone: +94 77 234 5679</p>
+                        <button class="buy-button" onclick="loginMessage()">Hire</button>
+                    </div>
+                </div>
+                <div class="trainer-card">
+                    <img src="doctor3.jpg" alt="Anura Wijesekara" class="trainer-img">
+                    <div class="trainer-info">
+                        <h3>Anura Wijesekara</h3>
+                        <p class="price">$30/month</p>
+                        <p>Email: anurawijesekara@gmail.com</p>
+                        <p>Phone: +94 71 234 5680</p>
+                        <button class="buy-button" onclick="loginMessage()">Hire</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="Trainers" id="Ledies">
+            <h3>Ladies Trainers</h3>
+            <div class="trainer-container">
+                <div class="trainer-card">
+                    <img src="doctor2.jpg" alt="Kalpani Rathnayake" class="trainer-img">
+                    <div class="trainer-info">
+                        <h3>Kalpani Rathnayake</h3>
+                        <p class="price">$10/month</p>
+                        <p>Email: kalpanirathnayake.com</p>
+                        <p>Phone: +94 75 876 5435</p>
+                        <button class="buy-button" onclick="loginMessage()">Hire</button>
+                    </div>
+                </div>
+                <div class="trainer-card">
+                    <img src="doctor4.jpg" alt="Malini Wijesinghe" class="trainer-img">
+                    <div class="trainer-info">
+                        <h3>Malini Wijesinghe</h3>
+                        <p class="price">$20/month</p>
+                        <p>Email: maliniwijesinghe@gmail.com</p>
+                        <p>Phone: +94 70 876 5436</p>
+                        <button class="buy-button" onclick="loginMessage()">Hire</button>
+                    </div>
+                </div>
+                <div class="trainer-card">
+                    <img src="doctor13.jpg" alt="Samantha Herath" class="trainer-img">
+                    <div class="trainer-info">
+                        <h3>Samantha Herath</h3>
+                        <p class="price">$30/month</p>
+                        <p>Email: samanthaherath@gmail.com</p>
+                        <p>Phone: +94 77 876 5437</p>
+                        <button class="buy-button" onclick="loginMessage()">Hire</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="Trainers" id="Professional">
+            <h3>Professional Trainers</h3>
+            <div class="trainer-container">
+                <div class="trainer-card">
+                    <img src="doctor5.jpg" alt="Piyumi Senarath" class="trainer-img">
+                    <div class="trainer-info">
+                        <h3>Piyumi Senarath</h3>
+                        <p class="price">$50/month</p>
+                        <p>Email: piyumisenarath@gmail.com</p>
+                        <p>Phone: +94 77 578 4567</p>
+                        <button class="buy-button" onclick="loginMessage()">Hire</button>
+                    </div>
+                </div>
+                <div class="trainer-card">
+                    <img src="doctor14.jpg" alt="Chathura Senanayake" class="trainer-img">
+                    <div class="trainer-info">
+                        <h3>Chathura Senanayake</h3>
+                        <p class="price">$60/month</p>
+                        <p>Email: chathurasenanayake.com</p>
+                        <p>Phone: +94 70 432 5437</p>
+                        <button class="buy-button" onclick="loginMessage()">Hire</button>
+                    </div>
+                </div>
+                <div class="trainer-card">
+                    <img src="doctor15.jpg" alt="Manoj Peris" class="trainer-img">
+                    <div class="trainer-info">
+                        <h3>Manoj Peris</h3>
+                        <p class="price">$70/month</p>
+                        <p>Email: manojperis@gmail.com</p>
+                        <p>Phone: +94 71 4567 5433</p>
+                        <button class="buy-button" onclick="loginMessage()">Hire</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 FitZone Fitness Center. All Rights Reserved.</p>
+            <nav>
+                <ul class="footer-nav">
+                    <li><a href="#privacy-policy">Privacy Policy</a></li>
+                    <li><a href="#terms-of-service">Terms of Service</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,339 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>FitZone Fitness Center - Contact</title>
+    <link rel="stylesheet" href="StyleSheet2.css">
+    <style>
+        /* General Body and Font Settings */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('th.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h4 {
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 32px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        /* Search Bar Styles */
+        #menuSearchBar {
+            padding: 12px 15px;
+            margin: 15px 0;
+            width: 250px;
+            border: 2px solid #34495e;
+            border-radius: 30px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #menuSearchBar:focus {
+            border-color: #1abc9c;
+            outline: none;
+        }
+
+        /* Header Styling */
+        header {
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation Bar Styles */
+        nav {
+            margin-top: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            list-style: none;
+            padding: 10px 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 30px;
+            margin: 20px 0;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: white;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            background-color: #16a085;
+        }
+
+        /* Contact Section Styling */
+        #contact {
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            background-color: rgba(0, 0, 0, 0.4);
+            margin: 50px auto;
+            max-width: 1200px;
+            width: 90%;
+            border-radius: 10px;
+        }
+
+        .contact-boxes {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .box2 {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+        }
+
+        .box2 h4 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #1abc9c;
+        }
+
+        .box2 ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .box2 ul li {
+            margin-bottom: 10px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .column {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+        }
+
+        form {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            text-align: left;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #34495e;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        button[type="submit"] {
+            background-color: #1abc9c;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #16a085;
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        footer p {
+            font-size: 14px;
+            margin: 10px 0;
+        }
+
+        .footer-nav {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-nav li a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav li a:hover {
+            color: #1abc9c;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            #menuSearchBar {
+                width: 90%;
+                margin-bottom: 15px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+                border-radius: 0;
+            }
+
+            .nav-links li a {
+                padding: 10px 15px;
+                font-size: 18px;
+            }
+
+            #contact {
+                padding: 30px 10px;
+            }
+
+            .box2 {
+                width: 100%;
+            }
+        }
+    </style>
+    <script>
+        function searchMenu() {
+            let input = document.getElementById('menuSearchBar').value.toLowerCase();
+            let links = document.querySelectorAll('.nav-links li');
+            
+            links.forEach(link => {
+                let text = link.textContent.toLowerCase();
+                if (text.includes(input)) {
+                    link.style.display = "block";
+                } else {
+                    link.style.display = "none";
+                }
+            });
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>FitZone Fitness Center</h1>
+            
+            <nav>
+                <input type="text" id="menuSearchBar" onkeyup="searchMenu()" placeholder="Search menu...">
+                <ul class="nav-links">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="membership.php">Membership</a></li>
+                    <li><a href="schedule.php">Schedule</a></li>
+                    <li><a href="Facilities.html">Facilities</a></li>
+                    <li><a href="trainers.php">Trainers</a></li>
+                    <li><a href="view_feedback.php">Feedback</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Contact FitZone Fitness Center</h2>
+            <div class="contact-boxes">
+                <div class="box2">
+                    <h4>Kurunegala</h4>
+                    <ul>
+                        <li>FitZone Fitness Center, Kurunegala</li>
+                        <li>077-5731945</li>
+                        <li>FitZoneFitnessCenter@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <p>Please complete the form below, so we can provide quick and efficient service.</p>
+            
+            <div class="row">
+                <div class="column">
+                    <form action="contact.php" method="POST">
+                        <label for="fname">Full Name</label>
+                        <input type="text" id="fname" name="fullname" placeholder="Your name.." required>
+                
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter Your email id.." required />
+                
+                        <label for="pnumber">Phone Number</label>
+                        <input type="text" id="pnumber" name="phonenumber" placeholder="Enter 10 digits" required />
+                
+                        <label for="subject">Subject</label>
+                        <textarea id="subject" name="subject" placeholder="Write something.." style="height:170px" required></textarea>
+                
+                        <button type="submit">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 FitZone Fitness Center. All Rights Reserved.</p>
+        <nav>
+            <ul class="footer-nav">
+                <li><a href="#privacy-policy">Privacy Policy</a></li>
+                <li><a href="#terms-of-service">Terms of Service</a></li>
+            </ul>
+        </nav>
+    </footer>
+</body>
+</html>

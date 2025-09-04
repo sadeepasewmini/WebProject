@@ -1,0 +1,58 @@
+.schedule-container {
+    margin: 50px auto;
+    padding: 20px;
+    max-width: 900px;
+    background-color: #f4f4f9;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.schedule-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #1e3a8a;
+    text-align: center;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 auto;
+}
+
+.schedule-table th, .schedule-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+    font-size: 16px;
+}
+
+.schedule-table th {
+    background-color: #1e3a8a;
+    color: white;
+    font-weight: bold;
+}
+
+.schedule-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.schedule-table tr:hover {
+    background-color: #ddd;
+}
+
+.schedule-table td {
+    background-color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .schedule-container {
+        padding: 15px;
+        max-width: 100%;
+    }
+
+    .schedule-table th, .schedule-table td {
+        font-size: 14px;
+    }
+}

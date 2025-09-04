@@ -1,0 +1,208 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>FitZone Appointment</title>
+    <link rel="stylesheet" href="appointment.css" />
+    <style>
+        #menuSearch {
+            padding: 8px;
+            margin: 10px 0;
+            width: 200px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .buy-button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .buy-button:hover {
+            background-color: #45a049;
+        }
+
+        select, input[type="date"], input[type="time"] {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+    <script>
+        function searchMenu() {
+            let input = document.getElementById('menuSearch').value.toLowerCase();
+            let links = document.querySelectorAll('.nav-links li');
+
+            links.forEach(link => {
+                let text = link.textContent.toLowerCase();
+                if (text.includes(input)) {
+                    link.style.display = "block";
+                } else {
+                    link.style.display = "none";
+                }
+            });
+        }
+
+        function updateTimeSlots() {
+            let dateInput = document.getElementById('date').value;
+            let dayOfWeek = new Date(dateInput).getDay();
+            let timeSelect = document.getElementById('time');
+            
+            // Clear the time dropdown
+            timeSelect.innerHTML = '<option value="">--Select Time--</option>';
+            
+            let timeSlots = [];
+            
+            // Define time slots for each day
+            switch(dayOfWeek) {
+                case 1: // Monday
+                    timeSlots = [
+                        "Yoga - 7:00 AM", 
+                        "HIIT - 1:00 PM", 
+                        "Zumba - 6:00 PM"
+                    ];
+                    break;
+                case 2: // Tuesday
+                    timeSlots = [
+                        "Cardio - 8:00 AM", 
+                        "Strength Training - 2:00 PM", 
+                        "Pilates - 7:00 PM"
+                    ];
+                    break;
+                case 3: // Wednesday
+                    timeSlots = [
+                        "Spin Class - 7:30 AM", 
+                        "Bootcamp - 12:30 PM", 
+                        "Yoga - 5:30 PM"
+                    ];
+                    break;
+                case 4: // Thursday
+                    timeSlots = [
+                        "Cardio Kickboxing - 9:00 AM", 
+                        "TRX - 1:30 PM", 
+                        "Zumba - 6:00 PM"
+                    ];
+                    break;
+                case 5: // Friday
+                    timeSlots = [
+                        "HIIT - 7:00 AM", 
+                        "Strength Training - 2:00 PM", 
+                        "Dance Class - 6:30 PM"
+                    ];
+                    break;
+                case 6: // Saturday
+                    timeSlots = [
+                        "Spin Class - 8:00 AM", 
+                        "Yoga - 12:00 PM", 
+                        "Relaxation Stretch - 4:00 PM"
+                    ];
+                    break;
+                default:
+                    timeSlots = []; // No time slots for Sunday
+            }
+
+            // Populate the time dropdown based on selected date (day)
+            timeSlots.forEach(function(timeSlot) {
+                let option = document.createElement('option');
+                option.value = timeSlot;
+                option.textContent = timeSlot;
+                timeSelect.appendChild(option);
+            });
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>FitZone Fitness Center</h1>
+            <input type="text" id="menuSearch" onkeyup="searchMenu()" placeholder="Search menu...">
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="HTMLPage1.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="membership.php">Membership</a></li>
+                    <li><a href="schedule.php">Schedule</a></li>
+                    <li><a href="Facilities.html">Facilities</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="trainers.php">Trainers</a></li>
+                    <li><a href="view_feedback.php">Feedback</a></li>
+                   
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="appointment">
+        <div class="container">
+            <h2>Schedule an Appointment</h2>
+            <form action="submit_appointment.php" method="POST">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="date">Appointment Date:</label>
+                <input type="date" id="date" name="date" onchange="updateTimeSlots()" required>
+
+                <label for="time">Appointment Time:</label>
+                <select id="time" name="time" required>
+                    <option value="">--Select Time--</option>
+                </select>
+
+                <label for="Trainers">Select Trainers:</label>
+                <select id="Trainers" name="Trainers" required>
+                    <option value="">--Choose a Trainer--</option>
+                    <option value="Shalana Fernando">Shalana Fernando-$10/month</option>
+                    <option value="Ruwan Silva">Ruwan Silva-$20/month</option>
+                    <option value="Anura Wijesekara">Anura Wijesekara-$30/month </option>
+                    <option value="Kalpani Rathnayake">Kalpani Rathnayake-$10/month</option>
+                    <option value="Malini Wijesinghe">Malini Wijesinghe-$20/month</option>
+                    <option value="Samantha Herath ">Samantha Herath-$30/month</option>
+                    <option value="Piyumi Senarath ">Piyumi Senarath-$50/month </option>
+                    <option value="Chathura Senanayake ">Chathura Senanayake-$60/month</option>
+                    <option value="Manoj Peris ">Manoj Peris -$70/month</option>
+                   
+
+                </select>
+
+                <label for="membership">Select Membership Plan:</label>
+                <select id="membership" name="membership" required>
+                    <option value="">--Select membership Plan--</option>
+                    <option value="Basic Plan-$20/month">Basic Plan-$20/month</option>
+                    <option value="Standard Plan-$35/month">Standard Plan-$35/month</option>
+                    <option value="Premium Plan->$50/month">Premium Plan-$50/month</option>
+                    <option value="Couple Plan - Basic-$35/month">Couple Plan - Basic-$35/month</option>
+                    <option value="Couple Plan - Standard-$90/month">Couple Plan - Standard-$90/month</option>
+                    <option value="Couple Plan - Premium-$60/month">Couple Plan - Premium-$60/month</option>
+                    <option value="Family Plan - Basic-$60/month">Family Plan - Basic-$60/month</option>
+                    <option value="Family Plan - Standard-$100/month">Family Plan - Standard-$100/month</option>
+                    <option value="Family Plan - Premium-$150/month">Family Plan - Premium-$150/month</option>
+                </select>
+
+                <button type="submit">Book Appointment</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 FitZone Fitness Center. All Rights Reserved.</p>
+        <nav>
+            <ul class="footer-nav">
+                <li><a href="#privacy-policy">Privacy Policy</a></li>
+                <li><a href="#terms-of-service">Terms of Service</a></li>
+            </ul>
+        </nav>
+    </footer>
+</body>
+</html>

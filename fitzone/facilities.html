@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>FitZone Fitness Center - Facilities</title>
+    <style>
+        /* General Body and Font Settings */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('th.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 32px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        /* Search Bar Styles */
+        #menuSearchBar {
+            padding: 12px 15px;
+            margin: 15px 0;
+            width: 250px;
+            border: 2px solid #34495e;
+            border-radius: 30px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #menuSearchBar:focus {
+            border-color: #1abc9c;
+            outline: none;
+        }
+
+        /* Header Styling */
+        header {
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation Bar Styles */
+        nav {
+            margin-top: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            list-style: none;
+            padding: 10px 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 30px;
+            margin: 20px 0;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: white;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            background-color: #16a085;
+        }
+
+        /* Facility Cards Section */
+        .facility-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 50px auto;
+            padding: 20px;
+            max-width: 1200px;
+        }
+
+        .facility-card {
+            background: rgba(0, 0, 0, 0.6);
+            width: 280px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color: white;
+        }
+
+        .facility-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .facility-card img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .facility-card h3 {
+            font-size: 20px;
+            color: #1abc9c;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .facility-card p {
+            font-size: 16px;
+            color: #ddd;
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        footer p {
+            font-size: 14px;
+            margin: 10px 0;
+        }
+
+        .footer-nav {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-nav li a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav li a:hover {
+            color: #1abc9c;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            #menuSearchBar {
+                width: 90%;
+                margin-bottom: 15px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+                border-radius: 0;
+            }
+
+            .nav-links li a {
+                padding: 10px 15px;
+                font-size: 18px;
+            }
+
+            .facility-container {
+                padding: 10px;
+            }
+
+            .facility-card {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+    <script>
+        function searchMenu() {
+            let input = document.getElementById('menuSearchBar').value.toLowerCase();
+            let links = document.querySelectorAll('.nav-links li');
+            
+            links.forEach(link => {
+                let text = link.textContent.toLowerCase();
+                if (text.includes(input)) {
+                    link.style.display = "block";
+                } else {
+                    link.style.display = "none";
+                }
+            });
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>FitZone Fitness Center</h1>
+            
+            <nav>
+                <input type="text" id="menuSearchBar" onkeyup="searchMenu()" placeholder="Search menu..." aria-label="Search menu items">
+                <ul class="nav-links">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="membership.php">Membership</a></li>
+                    <li><a href="schedule.php">Schedule</a></li>
+                    <li><a href="Facilities.html">Facilities</a></li>
+                    <li><a href="trainers.php">Trainers</a></li>
+                    <li><a href="view_feedback.php">Feedback</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="facility-container">
+        <!-- Meal Plan Section -->
+        <div class="facility-card">
+            <img src="food.jpeg" alt="Healthy Meal Plans">
+            <h3>Healthy Meal Plans</h3>
+            <p>Nutritious meals crafted for your fitness goals.</p>
+        </div>
+
+        <!-- New Technology Section -->
+        <div class="facility-card">
+            <img src="nt.jpeg" alt="Fitness Technology">
+            <h3>New Fitness Technology</h3>
+            <p>Experience the latest in fitness equipment and tracking technology.</p>
+        </div>
+
+        <!-- New Instruments Section -->
+        <div class="facility-card">
+            <img src="mi.jpeg" alt="Modern Gym Equipment">
+            <h3>Modern Instruments</h3>
+            <p>Cutting-edge gym equipment for all types of workouts.</p>
+        </div>
+
+        <!-- Additional Services Section -->
+        <div class="facility-card">
+            <img src="as.jpeg" alt="Additional Services">
+            <h3>Additional Services</h3>
+            <p>Personal trainers, massage therapy, and more.</p>
+        </div>
+
+        <!-- Wi-Fi and Lounge Areas Section -->
+        <div class="facility-card">
+            <img src="wi.jpeg" alt="Lounge Area">
+            <h3>Wi-Fi and Lounge Areas</h3>
+            <p>Relax and connect with free Wi-Fi in our lounge area.</p>
+        </div>
+
+        <!-- Spa and Recovery Services Section -->
+        <div class="facility-card">
+            <img src="spa.jpeg" alt="Spa Services">
+            <h3>Spa and Recovery Services</h3>
+            <p>Massage therapy, sauna, and other recovery treatments for relaxation.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 FitZone Fitness Center. All Rights Reserved.</p>
+        <nav>
+            <ul class="footer-nav">
+                <li><a href="#privacy-policy">Privacy Policy</a></li>
+                <li><a href="#terms-of-service">Terms of Service</a></li>
+            </ul>
+        </nav>
+    </footer>
+</body>
+</html>

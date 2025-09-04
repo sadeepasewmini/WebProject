@@ -1,0 +1,155 @@
+/* General Page Styles */
+body {
+    background-image: url(th.jpg);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    background-size: 100% 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    background: cornflowerblue;
+    padding: 1rem 0;
+    text-align: center;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: black;
+}
+
+footer {
+    width: 100%;
+    height: 100px;
+    margin-top: 15%;
+    background: cornflowerblue;
+    color: white;
+    text-align: center;
+}
+
+.footer-nav {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.footer-nav a:hover {
+    text-decoration: underline;
+}
+
+/* Login Section Styles */
+#login .login-forms {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px; /* Increased the gap between the login forms */
+    margin-top: 30px;
+}
+
+/* Style for both the forms */
+.login-form {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    width: 48%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    background-color: rgba(255, 255, 255, 0.7); /* Semi-transparent white background */
+    backdrop-filter: blur(8px); /* Apply the blur effect */
+}
+
+/* Center headers in both forms */
+.login-form h3 {
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    color: black;
+    text-align: center; /* Center the headers */
+}
+
+/* Style specific to Create Account form */
+.create-account-form label,
+.create-account-form input {
+    display: block;
+    font-size: 1em;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.create-account-form input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.create-account-form button {
+    background-color: lightblue;
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.create-account-form button:hover {
+    background-color: skyblue;
+}
+
+/* Style specific to Login form */
+.login-account-form label,
+.login-account-form input {
+    display: block;
+    font-size: 1em;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.login-account-form input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.login-account-form button {
+    background-color: lightblue;
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.login-account-form button:hover {
+    background-color: skyblue;
+}

@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Payment</title>
+     <link rel="stylesheet" href="StyleSheet2.css.">
+    <link rel="stylesheet" href="pay sheet.css">
+</head>
+<body>
+
+<header>
+    <h1>Care Compass Hospitals</h1>
+</header>
+
+<section>
+    <h2>Make a Payment</h2>
+    <form id="payment-form" action="payment.php" method="POST">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter patient full name" required>
+        
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter patient email address" required>
+        
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="Enter patient phone number" required>
+
+        <label for="branch">Select shedule</label>
+        <select id="branch" name="branch" required>
+          
+        </select>
+
+        <label for="branch">Select membership</label>
+        <select id="branch" name="branch" required>
+          
+        </select>
+
+
+        <label for="doctor">select trainer</label>
+        <select id="doctor" name="doctor" required onchange="updateTotal()">
+           
+        </select>
+        
+        
+        
+        <label for="additional-charges">Additional Charges (LKR)</label>
+        <input type="number" id="additional-charges" name="additional-charges" placeholder="Enter additional charges (if any)" value="0" oninput="updateTotal()">
+        
+        <label for="total-amount">Total Amount (LKR)</label>
+        <input type="text" id="total-amount" name="total-amount" readonly>
+
+    
+        <button type="submit">Submit Payment</button>
+    </form>
+</section>
+<script>
+
+    function updateTotal() {
+        const doctorFee = parseFloat(document.getElementById('doctor').value) || 0;
+        const additionalCharges = parseFloat(document.getElementById('additional-charges').value) || 0;
+        const total = doctorFee + additionalCharges;
+        document.getElementById('total-amount').value = total.toFixed(2);
+    }
+
+   
+</script>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+﻿/* General Page Styles */
+body {
+    background-image: url(7.jpg);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Container */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Header */
+header {
+    background: cornflowerblue;
+    padding: 1rem 0;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: black;
+}
+
+/* Navigation Menu */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* Search Input */
+#menuSearch {
+    padding: 8px;
+    margin: 10px 0;
+    width: 200px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* Centered h2 */
+h2 {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Centering .box2 */
+.contact-boxes {
+    display: flex;
+    justify-content: center; /* Centering */
+    margin-top: 20px;
+}
+
+.box2 {
+    border: 3px solid skyblue;
+    border-radius: 20px;
+    padding: 20px;
+    width: 300px; /* Fixed width */
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background: white; /* White background */
+}
+
+.box2 ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+/* Centering the paragraph */
+#contact p {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* Contact Form */
+form {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    margin: 20px auto; /* Centering the form */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+form label {
+    font-weight: bold;
+}
+
+form input, form select, form textarea, form button {
+    padding: 0.5em;
+    border: 1px solid #0094ff;
+    background-color: powderblue;
+    border-radius: 5px;
+    font-size: 1em;
+    font-family: Arial, sans-serif;
+}
+
+form button {
+    background-color: powderblue;
+    border: 1px solid #0094ff;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: skyblue;
+}
+
+/* Footer */
+footer {
+    width: 100%;
+    height: 100px;
+    margin-top: 15%;
+    background: cornflowerblue;
+    color: white;
+    text-align: center;
+}
+
+.footer-nav {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.footer-nav a:hover {
+    text-decoration: underline;
+}
